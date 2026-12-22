@@ -11,6 +11,16 @@ endif()
 
 project ("Siege-of-Red-line" LANGUAGES CXX)
 
+include(CTest)
+option(SIEGE_BUILD_GAME "Build the game executable" ON)
+
+if (NOT SIEGE_BUILD_GAME)
+  if (BUILD_TESTING)
+    add_subdirectory(Tests)
+  endif()
+  return()
+endif()
+
 # OpenGL is provided by the Windows SDK and resolves to opengl32.lib on Windows.
 find_package(OpenGL REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
@@ -57,4 +67,8 @@ if (CMAKE_VERSION VERSION_GREATER 3.12)
   set_property(TARGET Siege-of-Red-line PROPERTY CXX_STANDARD 20)
 endif()
 
-# TODO: Add tests and install targets if needed.
+if (BUILD_TESTING)
+  add_subdirectory(Tests)
+endif()
+
+# TODO: Add install targets if needed.
