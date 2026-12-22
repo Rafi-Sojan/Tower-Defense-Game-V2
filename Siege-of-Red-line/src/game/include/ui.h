@@ -1,13 +1,12 @@
 #pragma once
 
+#include <imgui.h>
 #include <iostream>
 #include <fstream>
 #include <map>
 #include <unordered_map>
 #include <string>
 #include <algorithm>
-
-// need to link imgui and sfml
 
 class ui {
 public:

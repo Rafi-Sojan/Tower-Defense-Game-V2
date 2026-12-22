@@ -1,9 +1,11 @@
 #pragma once
 
 #include <iostream>
+#include <cstddef>
 #include <fstream>
 #include <map>
 #include <unordered_map>
+#include <vector>
 #include <string>
 #include <algorithm>
 
@@ -24,7 +26,12 @@ private:
 
 class layers {
 public:
-	
+	int layer;
+	std::vector<std::vector<int>> grid;
+	void setSize(std::size_t rows, std::size_t cols) {
+		grid.assign(rows, std::vector<int>(cols, 0));
+	}
+
 private:
 
 };

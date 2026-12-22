@@ -19,11 +19,12 @@ find_package(glm CONFIG REQUIRED)
 find_package(SFML 2.6 CONFIG REQUIRED COMPONENTS graphics window system)
 find_package(imgui CONFIG REQUIRED)
 find_package(glad CONFIG REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
 
 # Add source to this project's executable.
 add_executable (Siege-of-Red-line  
     src/game/src/main.cpp
- "src/core/include/collisions.h" "src/core/include/rendering.h" "src/core/include/behaviour.h" "src/core/include/entities.h" "src/core/src/collision.cpp" "src/core/src/rendering.cpp" "src/core/src/entities.cpp" "src/core/src/behaviour.cpp" "src/game/include/main-screen.h" "src/game/include/rendering.h" "src/game/include/ui.h" "src/game/src/rendering.cpp" "src/game/src/ui.cpp" "libraries/xfimathlib.h")
+ "src/core/include/collisions.h" "src/core/include/rendering.h" "src/core/include/behaviour.h" "src/core/include/entities.h" "src/core/src/collision.cpp" "src/core/src/rendering.cpp" "src/core/src/entities.cpp" "src/core/src/behaviour.cpp" "src/game/include/main-screen.h" "src/game/include/rendering.h" "src/game/include/ui.h" "src/game/src/rendering.cpp" "src/game/src/ui.cpp" "src/tile-map-editor/include/map.h" "libraries/xfimathlib.h")
 
  add_custom_command(TARGET Siege-of-Red-line POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
@@ -49,6 +50,7 @@ target_link_libraries(Siege-of-Red-line PRIVATE
     sfml-system
     imgui::imgui
     glad::glad
+    nlohmann_json::nlohmann_json
 )
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)

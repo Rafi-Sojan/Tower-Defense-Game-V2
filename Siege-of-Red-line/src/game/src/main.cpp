@@ -1,4 +1,5 @@
 #include "../include/main-screen.h"
+#include <cstdlib>
 
 int main()
 {

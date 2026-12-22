@@ -1,5 +1,6 @@
 #pragma once
 
+#include "imgui.h"
 #include <SFML/Graphics.hpp>
 #include <iostream>
 #include <cstdlib>

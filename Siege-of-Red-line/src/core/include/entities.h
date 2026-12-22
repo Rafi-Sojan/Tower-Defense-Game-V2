@@ -1,11 +1,29 @@
 #pragma once
 
 #include <iostream>
+#include <cstdint>
 #include <fstream>
 #include <map>
 #include <unordered_map>
 #include <string>
+#include <vector>
 #include <algorithm>
+
+using entity_id = std::uint32_t;
+
+struct entity_position {
+	float x = 0.0f;
+	float y = 0.0f;
+};
+
+struct tower_upgrade {
+	unsigned int id = 0;
+	float cost = 0.0f;
+	int variant = 0;
+	float damage_multiplier = 1.0f;
+	float range_multiplier = 1.0f;
+	float cooldown_multiplier = 1.0f;
+};
 
 class tower {
 public:
@@ -20,7 +38,7 @@ public:
 		float delay;
 		float projectile;
 		float projectilespeed;
-		std::unordered_map<float, int> upgrades = {}; // first = cost , second = variant type 
+		std::vector<tower_upgrade> upgrades = {}; // just used a upgrade struct 
 	};
 	
 	// will try figuring out 
@@ -108,6 +126,45 @@ protected:
 
 };
 
+struct projectile_attributes {
+	std::string type();
+	float damage = 0.0f;
+	float speed = 0.0f;
+	float radius = 0.0f;
+	float lifetime = 0.0f;
+	int pierce_count = 1;
+	bool homes_in = false;
+};
+
+struct projectile {
+	entity_id id = 0;
+	entity_id owner_id = 0;
+	entity_id target_id = 0;
+	entity_position position();
+	entity_position direction();
+	projectile_attributes attributes();
+	float remaining_lifetime = 0.0f;
+	bool active = false;
+};
+
+struct castle {
+	float health = 100.0f;
+	float max_health = 100.0f;
+	float defense = 0.0f;
+	float max_defense = 0.0f;
+	int lives_remaining = 20;
+};
+
+struct obstacle {
+	entity_id id = 0;
+	entity_position position{};
+	entity_position size{};
+	float health = 0.0f;
+	bool destructible = false;
+	bool blocks_enemies = true;
+	bool blocks_projectiles = true;
+};
+
 class Kirby : enemies {
 public:
 	Kirby() {
@@ -135,12 +192,6 @@ public:
 		attributes.variants = { 0, 1 };
 	}
 };
-
-
-
-
-
-
 
 
 // for later
