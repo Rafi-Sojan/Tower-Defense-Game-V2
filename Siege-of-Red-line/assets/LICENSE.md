@@ -11,6 +11,6 @@ License. This includes PNG and GIF exports and Aseprite source files:
 - `Objects/Vegetation/`
 - `Background/`
 
-No license is granted to copy, modify, distribute, or use this artwork
-in another project. Any such use requires prior written permission from Rafi
-Sojan S, except where applicable law permits use without permission.
+No license is granted to copy, modify, distribute, display, or otherwise use
+this artwork. Such acts require prior written permission from Rafi Sojan S,
+except where applicable law permits them without permission.

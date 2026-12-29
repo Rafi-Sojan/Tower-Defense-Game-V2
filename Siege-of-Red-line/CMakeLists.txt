@@ -37,9 +37,31 @@ add_executable (Siege-of-Red-line
  "src/core/include/collisions.h" "src/core/include/rendering.h" "src/core/include/behaviour.h" "src/core/include/entities.h" "src/core/src/collision.cpp" "src/core/src/rendering.cpp" "src/core/src/entities.cpp" "src/core/src/behaviour.cpp" "src/game/include/main-screen.h" "src/game/include/rendering.h" "src/game/include/ui.h" "src/game/src/rendering.cpp" "src/game/src/ui.cpp" "src/tile-map-editor/include/map.h" "libraries/xfimathlib.h")
 
  add_custom_command(TARGET Siege-of-Red-line POST_BUILD
+    COMMAND ${CMAKE_COMMAND}
+    "-DASSET_SOURCE=${CMAKE_CURRENT_SOURCE_DIR}/assets"
+    "-DOUTPUT_DIR=$<TARGET_FILE_DIR:Siege-of-Red-line>"
+    "-DBUILD_DIR=${CMAKE_CURRENT_BINARY_DIR}"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/sync-assets.cmake"
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-    "${CMAKE_CURRENT_SOURCE_DIR}/assets"
-    "$<TARGET_FILE_DIR:Siege-of-Red-line>/assets"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../third-party-licenses"
+    "$<TARGET_FILE_DIR:Siege-of-Red-line>/third-party-licenses"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE"
+    "$<TARGET_FILE_DIR:Siege-of-Red-line>/LICENSE"
+)
+
+add_custom_target(copy-third-party-licenses ALL
+    COMMAND ${CMAKE_COMMAND}
+    "-DASSET_SOURCE=${CMAKE_CURRENT_SOURCE_DIR}/assets"
+    "-DOUTPUT_DIR=$<TARGET_FILE_DIR:Siege-of-Red-line>"
+    "-DBUILD_DIR=${CMAKE_CURRENT_BINARY_DIR}"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/sync-assets.cmake"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${CMAKE_CURRENT_SOURCE_DIR}/../third-party-licenses"
+    "$<TARGET_FILE_DIR:Siege-of-Red-line>/third-party-licenses"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE"
+    "$<TARGET_FILE_DIR:Siege-of-Red-line>/LICENSE"
 )
 
 set(GLSL_SHADER_FILES
