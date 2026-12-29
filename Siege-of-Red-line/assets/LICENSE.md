@@ -1,15 +1,16 @@
-# Sprite Asset Rights
+# Asset Rights
 
 Copyright (c) 2026 Rafi Sojan S. All rights reserved.
 
-The following sprite sheets are excluded from the repository's MIT License:
+The artwork in the following folders is excluded from the repository's MIT
+License. This includes PNG and GIF exports and Aseprite source files:
 
-- `entities/monsters/Monster-combat-effects.png`
-- `objects/Vegetation-animations.png`
-- `towers/Tower-animations.png`
+- `Entities/Monsters/`
+- `Entities/Towers/`
+- `Objects/Aerial and Elemental/`
+- `Objects/Vegetation/`
+- `Background/`
 
-No license is granted to copy, modify, distribute, or use these sprite sheets
+No license is granted to copy, modify, distribute, or use this artwork
 in another project. Any such use requires prior written permission from Rafi
 Sojan S, except where applicable law permits use without permission.
-
-The file `background sprites/background.png` is not covered by this notice.
