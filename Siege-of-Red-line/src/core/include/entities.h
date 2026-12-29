@@ -121,6 +121,10 @@ public:
 		std::unordered_map<unsigned int, int> animation_id = {};
 	};
 
+	const enemy_attributes& get_attributes() const noexcept {
+		return attributes;
+	}
+
 protected:
 	enemy_attributes attributes;
 
@@ -167,6 +171,7 @@ struct obstacle {
 
 class Kirby : enemies {
 public:
+	using enemies::get_attributes;
 	Kirby() {
 		attributes.type = "Kirby";
 		attributes.defense = 5;
@@ -182,6 +187,7 @@ public:
 
 class MetaKnight : enemies {
 public:
+	using enemies::get_attributes;
 	MetaKnight() {
 		attributes.type = "MetaKnight";
 		attributes.defense = 20;
